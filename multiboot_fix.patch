@@ -1,0 +1,8 @@
+*** Begin Patch
+*** Update File: Makefile
+@@
+-kernel/arch/x86_64/multiboot_header.o: kernel/arch/x86_64/multiboot_header.S
+-   $(NASM) -f elf64 $< -o $@
++kernel/arch/x86_64/multiboot_header.o: kernel/arch/x86_64/multiboot_header.S
++   $(CC) -c -x assembler-with-cpp $(ASFLAGS) $< -o $@
+*** End Patch

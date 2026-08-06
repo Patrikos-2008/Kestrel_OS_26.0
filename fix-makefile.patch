@@ -1,0 +1,38 @@
+--- a/Makefile
++++ b/Makefile
+@@
+-KERNEL_OBJS = \
+-   kernel/arch/x86_64/boot.o \
+-   kernel/core/kmain.o \
+-   kernel/core/framebuffer.o \
+-   kernel/core/serial.o\
+-   kernel/core/framebuffer_c.o \
+-   kernel/core/kmain_c.o \
++KERNEL_OBJS = \
++   kernel/arch/x86_64/boot.o \
++   kernel/core/kmain.o \
++   kernel/core/kmain_c.o \
++   kernel/core/framebuffer.o \
++   kernel/core/serial.o
+@@
+-kernel/core/framebuffer.o: kernel/core/framebuffer.cpp
+-   $(CXX) $(CXXFLAGS) -c $< -o $@
+-
+-kernel/core/framebuffer_c.o: kernel/core/framebuffer_c.cpp
+-   $(CXX) $(CXXFLAGS) -c $< -o $@
+-
+-kernel/core/kmain_c.o: kernel/core/kmain_c.pp
+-   $(CXX) $(CXXFLAGS) -c $< -o $@
++kernel/core/framebuffer.o: kernel/core/framebuffer.cpp
++   $(CXX) $(CXXFLAGS) -c $< -o $@
++
++kernel/core/kmain_c.o: kernel/core/kmain_c.cpp
++   $(CXX) $(CXXFLAGS) -c $< -o $@
++
++kernel/core/serial.o: kernel/core/serial.cpp
++   $(CXX) $(CXXFLAGS) -c $< -o $@
+@@
+-$(TARGET): $(KERNEL_OBJS)
+-   $(LD) $(LDFLAGS) -T kernel/link.ld -o $(TARGET).elf $(KERNEL_OBJS)
++$(TARGET): $(KERNEL_OBJS)
++   $(LD) $(LDFLAGS) -T kernel/link.ld -o $(TARGET) $(KERNEL_OBJS)

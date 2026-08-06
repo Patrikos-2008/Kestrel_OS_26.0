@@ -1,0 +1,74 @@
+nasm -f elf64 kernel/arch/x86_64/boot.S -o kernel/arch/x86_64/boot.o
+kernel/arch/x86_64/boot.S:1: warning: unknown section attribute 'load' ignored on declaration of section `.multiboot' [-w+other]
+gcc -c -x assembler-with-cpp -std=c++17 -ffreestanding -O2 -Wall -Wextra kernel/arch/x86_64/multiboot_header.S -o kernel/arch/x86_64/multiboot_header.o
+g++ -std=c++17 -ffreestanding -O2 -Wall -Wextra -c kernel/core/kmain.cpp -o kernel/core/kmain.o
+kernel/core/kmain.cpp: In function ‘void Kernel::entry(void*)’:
+kernel/core/kmain.cpp:6:18: warning: unused parameter ‘mb2_ptr’ [-Wunused-parameter]
+    6 | void entry(void* mb2_ptr) {
+      |            ~~~~~~^~~~~~~
+g++ -std=c++17 -ffreestanding -O2 -Wall -Wextra -c kernel/core/kmain_c.cpp -o kernel/core/kmain_c.o
+g++ -std=c++17 -ffreestanding -O2 -Wall -Wextra -c kernel/core/framebuffer.cpp -o kernel/core/framebuffer.o
+g++ -std=c++17 -ffreestanding -O2 -Wall -Wextra -c kernel/core/serial.cpp -o kernel/core/serial.o
+ld -nostdlib -z max-page-size=0x1000 -T kernel/link.ld -o kestrel.bin.elf kernel/arch/x86_64/boot.o kernel/arch/x86_64/multiboot_header.o kernel/core/kmain.o kernel/core/kmain_c.o kernel/core/framebuffer.o kernel/core/serial.o
+/usr/bin/x86_64-linux-gnu-ld.bfd:kernel/link.ld:12: warning: memory region `FLASH' not declared
+/usr/bin/x86_64-linux-gnu-ld.bfd:kernel/link.ld:25: warning: memory region `RAM' not declared
+mkdir -p iso_root/boot
+mkdir -p iso_root/boot/grub
+cp kestrel.bin.elf iso_root/boot/kestrel.bin
+cp iso/grub.cfg iso_root/boot/grub/grub.cfg
+grub-mkrescue -o "Kestrel OS 26.0.iso" iso_root
+xorriso 1.5.6 : RockRidge filesystem manipulator, libburnia project.
+
+Drive current: -outdev 'stdio:Kestrel OS 26.0.iso'
+Media current: stdio file, overwriteable
+Media status : is blank
+Media summary: 0 sessions, 0 data blocks, 0 data,  953g free
+Added to ISO image: directory '/'='/tmp/grub.Ei38z1'
+xorriso : UPDATE :     316 files added in 1 seconds
+Added to ISO image: directory '/'='/home/patrik/projects/kestrel_26/iso_root'
+xorriso : UPDATE :     320 files added in 1 seconds
+xorriso : NOTE : Copying to System Area: 512 bytes from file '/usr/lib/grub/i386-pc/boot_hybrid.img'
+ISO image produced: 2702 sectors
+Written to medium : 2702 sectors at LBA 0
+Writing to 'stdio:Kestrel OS 26.0.iso' completed successfully.
+
+mkdir -p iso_root/boot
+mkdir -p iso_root/boot/grub
+cp kestrel.bin.elf iso_root/boot/kestrel.bin
+cp iso/grub.cfg iso_root/boot/grub/grub.cfg
+grub-mkrescue -o "Kestrel OS 26.0.iso" iso_root
+xorriso 1.5.6 : RockRidge filesystem manipulator, libburnia project.
+
+Drive current: -outdev 'stdio:Kestrel OS 26.0.iso'
+Media current: stdio file, overwriteable
+Media status : is blank
+Media summary: 0 sessions, 0 data blocks, 0 data,  953g free
+Added to ISO image: directory '/'='/tmp/grub.oV0Bz7'
+xorriso : UPDATE :     316 files added in 1 seconds
+Added to ISO image: directory '/'='/home/patrik/projects/kestrel_26/iso_root'
+xorriso : UPDATE :     320 files added in 1 seconds
+xorriso : NOTE : Copying to System Area: 512 bytes from file '/usr/lib/grub/i386-pc/boot_hybrid.img'
+ISO image produced: 2702 sectors
+Written to medium : 2702 sectors at LBA 0
+Writing to 'stdio:Kestrel OS 26.0.iso' completed successfully.
+
+mkdir -p iso_root/boot
+mkdir -p iso_root/boot/grub
+cp kestrel.bin.elf iso_root/boot/kestrel.bin
+cp iso/grub.cfg iso_root/boot/grub/grub.cfg
+grub-mkrescue -o "Kestrel OS 26.0.iso" iso_root
+xorriso 1.5.6 : RockRidge filesystem manipulator, libburnia project.
+
+Drive current: -outdev 'stdio:Kestrel OS 26.0.iso'
+Media current: stdio file, overwriteable
+Media status : is blank
+Media summary: 0 sessions, 0 data blocks, 0 data,  953g free
+Added to ISO image: directory '/'='/tmp/grub.enGHAb'
+xorriso : UPDATE :     316 files added in 1 seconds
+Added to ISO image: directory '/'='/home/patrik/projects/kestrel_26/iso_root'
+xorriso : UPDATE :     320 files added in 1 seconds
+xorriso : NOTE : Copying to System Area: 512 bytes from file '/usr/lib/grub/i386-pc/boot_hybrid.img'
+ISO image produced: 2702 sectors
+Written to medium : 2702 sectors at LBA 0
+Writing to 'stdio:Kestrel OS 26.0.iso' completed successfully.
+

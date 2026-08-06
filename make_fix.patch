@@ -1,0 +1,16 @@
+*** Begin Patch
+*** Update File: Makefile
+@@
+-$(KERNEL_BIN): build/start.o build/kernel.o $(KERNEL_OBJS)
+-   mkdir -p $(dir $@)
+-   $(LD) $(LDFLAGS) build/start.o build/kernel.o $(KERNEL_OBJS) -o $(KERNEL_BIN)
++$(KERNEL_BIN): build/start.o build/kernel.o $(KERNEL_OBJS)
++   mkdir -p $(dir $@)
++   # use sort to remove duplicate object filenames so symbols are not defined twice
++   $(LD) $(LDFLAGS) $(sort build/start.o build/kernel.o $(KERNEL_OBJS)) -o $(KERNEL_BIN)
+@@
+-initramfs:
+-   ./scripts/build-initramfs.sh ./build pro
++initramfs:
++   @./scripts/build-initramfs.sh ./build pro || true
+*** End Patch

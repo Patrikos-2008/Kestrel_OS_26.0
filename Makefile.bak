@@ -1,0 +1,30 @@
+CC ?= x86_64-elf-gcc
+LD ?= x86_64-elf-ld
+CFLAGS := -O2 -nostdlib -ffreestanding -fno-builtin -Wall -Wextra -m64
+LDFLAGS := -T src/kernel/linker.ld
+
+KERNEL_OBJ := build/kernel.o build/start.o
+KERNEL_BIN := build/kernel.bin
+
+all: kernel initramfs
+
+kernel: $(KERNEL_BIN)
+
+build/start.o: src/kernel/start.S
+    mkdir -p build
+    $(CC) -c src/kernel/start.S -o build/start.o
+
+build/kernel.o: src/kernel/kernel.c
+    mkdir -p build
+    $(CC) $(CFLAGS) -c src/kernel/kernel.c -o build/kernel.o
+
+$(KERNEL_BIN): build/start.o build/kernel.o
+    $(LD) $(LDFLAGS) build/start.o build/kernel.o -o $(KERNEL_BIN)
+
+initramfs:
+    ./scripts/build-initramfs.sh ./build pro
+
+clean:
+    rm -rf build
+
+.PHONY: all kernel initramfs clean

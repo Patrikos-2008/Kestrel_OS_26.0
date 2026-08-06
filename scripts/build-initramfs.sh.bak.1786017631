@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+OUT_DIR="${1:-./build}"
+EDITION="${2:-pro}"
+TMPDIR="$(mktemp -d /tmp/kestrel_init_${EDITION}.XXXXXX)"
+TMP_OUT="$(mktemp "${OUT_DIR}/initramfs-${EDITION}.cpio.gz.XXXXXX" 2>/dev/null || true)"
+
+# ensure required tools
+command -v cpio >/dev/null 2>&1 || { echo "cpio not found"; exit 1; }
+command -v gzip >/dev/null 2>&1 || { echo "gzip not found"; exit 1; }
+
+cleanup() {
+  rm -rf "$TMPDIR"
+  # remove tmp output if it exists and is in OUT_DIR and not the final file
+  if [ -n "${TMP_OUT:-}" ] && [ -f "$TMP_OUT" ]; then
+    rm -f "$TMP_OUT"
+  fi
+}
+trap cleanup EXIT
+
+mkdir -p "$TMPDIR"/{bin,dev,etc,proc,sys}
+cat > "$TMPDIR/init" <<'INIT'
+#!/bin/sh
+echo "Kestrel init (test) running"
+exec /bin/sh
+INIT
+chmod +x "$TMPDIR/init"
+
+# ensure output dir exists
+mkdir -p "$OUT_DIR"
+
+# if mktemp for TMP_OUT failed because OUT_DIR didn't exist earlier, create a safe fallback
+if [ -z "${TMP_OUT:-}" ] || [ ! -d "$(dirname "$TMP_OUT")" ]; then
+  TMP_OUT="$(mktemp /tmp/initramfs-${EDITION}.cpio.gz.XXXXXX)"
+fi
+
+pushd "$TMPDIR" >/dev/null
+# write to temporary file first, then atomically move to final location
+find . | cpio -o -H newc | gzip > "$TMP_OUT"
+popd >/dev/null
+
+# move into OUT_DIR atomically
+mv -f "$TMP_OUT" "$OUT_DIR/initramfs-${EDITION}.cpio.gz"
+# remove TMP_OUT reference so cleanup won't delete the final file
+TMP_OUT=""
+
+echo "Initramfs vytvořen: $OUT_DIR/initramfs-${EDITION}.cpio.gz"

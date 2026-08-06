@@ -1,0 +1,39 @@
+ENTRY(_start)
+
+SECTIONS
+{
+    .multiboot :
+    {
+        KEEP(*(.multiboot))
+    }
+
+    /* GRUB loads kernel at 1 MiB */
+    . = 1M;
+
+    .text :
+    {
+        *(.text*)
+    }
+
+    /* ... zbytek beze změny ... */
+}
+
+    /* Read-only data */
+    .rodata :
+    {
+        *(.rodata*)
+    }
+
+    /* Initialized data */
+    .data :
+    {
+        *(.data*)
+    }
+
+    /* Uninitialized data */
+    .bss :
+    {
+        *(COMMON)
+        *(.bss*)
+    }
+}
